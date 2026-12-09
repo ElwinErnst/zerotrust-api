@@ -146,7 +146,7 @@ export class GatewayController {
     const authHeader = req.headers['authorization'];
     const bearer = typeof authHeader === 'string' ? authHeader : undefined;
 
-    const user = this.jwt.verifyBearer(bearer);
+    const user = await this.jwt.verifyBearer(bearer);
 
     const decision = await this.policy.decide({
       upstream: resolved.upstream.name,

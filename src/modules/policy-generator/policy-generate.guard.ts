@@ -24,7 +24,7 @@ const ADMIN_ROLES = new Set(['OWNER', 'ADMIN']);
 export class PolicyGenerateGuard implements CanActivate {
   constructor(private readonly jwt: JwtVerifyService) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context
       .switchToHttp()
       .getRequest<Request & { user?: AuthUser }>();
@@ -33,7 +33,7 @@ export class PolicyGenerateGuard implements CanActivate {
     const bearer = typeof authHeader === 'string' ? authHeader : undefined;
 
     // Throws UnauthorizedException (401) on a missing/invalid/expired token.
-    const user = this.jwt.verifyBearer(bearer);
+    const user = await this.jwt.verifyBearer(bearer);
 
     if (!user.roles.some((role) => ADMIN_ROLES.has(role))) {
       throw new ForbiddenException('Policy generation requires OWNER or ADMIN');

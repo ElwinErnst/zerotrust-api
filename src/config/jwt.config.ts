@@ -13,7 +13,8 @@ function readSecret(envName: string, fallback: string) {
 }
 
 export default registerAs('jwt', () => ({
-  issuer: process.env.ZT_JWT_ISSUER ?? 'http://localhost:3000',
-  audience: process.env.ZT_JWT_AUDIENCE ?? 'vault-api',
+  issuer: process.env.ZT_JWT_ISSUER ?? 'auth',
+  audience: process.env.ZT_JWT_AUDIENCE ?? 'zerotrust-api',
   hs256Secret: readSecret('ZT_JWT_HS256_SECRET', 'dev-secret-change-me'),
+  jwksUrl: process.env.ZT_JWKS_URL?.trim() || undefined,
 }));

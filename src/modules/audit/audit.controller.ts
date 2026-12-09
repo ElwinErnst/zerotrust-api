@@ -27,7 +27,7 @@ export class AuditController {
     @Query('page') page?: string,
     @Query('limit') limit?: string,
   ) {
-    const user = this.jwtVerify.verifyBearer(authorization);
+    const user = await this.jwtVerify.verifyBearer(authorization);
 
     const isAdmin = user.roles.some((role) =>
       ['OWNER', 'ADMIN'].includes(role),

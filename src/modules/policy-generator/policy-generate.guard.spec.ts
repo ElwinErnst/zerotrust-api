@@ -28,29 +28,29 @@ const admin: AuthUser = { sub: 'u2', tenantId: TENANT, roles: ['ADMIN'] };
 const member: AuthUser = { sub: 'u3', tenantId: TENANT, roles: ['MEMBER'] };
 
 describe('PolicyGenerateGuard', () => {
-  it('allows an OWNER', () => {
-    expect(guardWith(() => owner).canActivate(contextFor('Bearer x'))).toBe(
-      true,
-    );
+  it('allows an OWNER', async () => {
+    await expect(
+      guardWith(() => owner).canActivate(contextFor('Bearer x')),
+    ).resolves.toBe(true);
   });
 
-  it('allows an ADMIN', () => {
-    expect(guardWith(() => admin).canActivate(contextFor('Bearer x'))).toBe(
-      true,
-    );
+  it('allows an ADMIN', async () => {
+    await expect(
+      guardWith(() => admin).canActivate(contextFor('Bearer x')),
+    ).resolves.toBe(true);
   });
 
-  it('rejects a MEMBER', () => {
-    expect(() =>
+  it('rejects a MEMBER', async () => {
+    await expect(
       guardWith(() => member).canActivate(contextFor('Bearer x')),
-    ).toThrow(ForbiddenException);
+    ).rejects.toThrow(ForbiddenException);
   });
 
-  it('rejects a missing/invalid token (deny by default)', () => {
+  it('rejects a missing/invalid token (deny by default)', async () => {
     const guard = guardWith(() => {
       throw new UnauthorizedException('Missing bearer token');
     });
-    expect(() => guard.canActivate(contextFor(undefined))).toThrow(
+    await expect(guard.canActivate(contextFor(undefined))).rejects.toThrow(
       UnauthorizedException,
     );
   });
