@@ -54,7 +54,7 @@ export class ApiAccessController {
   }
 
   private async assertApiAccess(authorization?: string) {
-    const user = this.jwtVerify.verifyBearer(authorization);
+    const user = await this.jwtVerify.verifyBearer(authorization);
     const entitlements = await this.authDirectory.getTenantEntitlements(
       user.tenantId,
     );

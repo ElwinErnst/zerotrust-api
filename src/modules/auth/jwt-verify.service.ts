@@ -14,11 +14,12 @@ export class JwtVerifyService {
     this.cfg = jwt;
   }
 
-  verifyBearer(authHeader: string | undefined): AuthUser {
-    const ctx = verifyBearerStandalone(authHeader, {
+  async verifyBearer(authHeader: string | undefined): Promise<AuthUser> {
+    const ctx = await verifyBearerStandalone(authHeader, {
       issuer: this.cfg.issuer,
       audience: this.cfg.audience,
       secret: this.cfg.hs256Secret,
+      jwksUrl: this.cfg.jwksUrl,
     });
 
     return {
